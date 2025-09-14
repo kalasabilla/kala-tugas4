@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kalarosblok</title>
+  <!-- Font bubble style -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: "Baloo 2", cursive;
+      background: linear-gradient(to bottom right, #fff7fa, #ffeaf3);
+      color: #444;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff7ba9;
+      font-size: 2rem;
+      margin-top: 20px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+    }
+
+    form {
+      text-align: center;
+      margin: 20px;
+    }
+
+    /* input text */
+    input[type="text"] {
+      padding: 12px 18px;
+      border-radius: 15px;
+      border: 2px solid #ffcce0;
+      font-family: "Baloo 2", cursive;
+      margin-bottom: 15px;
+      font-size: 1rem;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      outline: none;
+      transition: 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #ff99c8;
+      box-shadow: 2px 2px 8px rgba(255, 153, 200, 0.4);
+    }
+
+    /* placeholder style */
+    input[type="text"]::placeholder {
+      color: #fff;
+      background: #ffb6d9;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+
+    /* submit button */
+    input[type="submit"] {
+      background: #ffb6d9; /* pink soft */
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      font-family: "Baloo 2", cursive;
+      color: white;
+    }
+
+    input[type="submit"]:hover {
+      background: #ff99c8; /* sedikit lebih gelap saat hover */
+      transform: scale(1.07);
+    }
+
+    #mancing {
+      max-width: 700px;
+      margin: 30px auto;
+      background: #fff0f6;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.1);
+      line-height: 1.7;
+      font-size: 1.05rem;
+      display: none;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+ <h1>🌸Weekend Story Generator️🌸</h1>
+ <form id="formkala">
+  <label for="kalasukagosrek">Nama Kamu:</label><br>
+  <input type="text" id="kalasukagosrek" placeholder="🦢 ketik nama kamu..." required>
+  <br><br>
+  <input type="submit" value="✨ Tampilkan Cerita ✨">
+</form>
+
+  <div id="mancing"></div>
+  <script src ="kalasukagosrek.js"></script>
+  
+  <script>
+    var weekend = prompt("pilih hari weekend yang kamu inginkan", "contoh : sabtu / minggu");
+    var kegiatanOne = prompt("kegiatan yang kamu sukai?", "contoh : membaca buku");
+    let ruangan = prompt("pilih ruangan di rumah kamu", "contoh : ruang keluarga");
+    let anabul = prompt("pilih hewan yang sering kalian temui di jalan", "contoh : anjing");
+    var movie = prompt("film kesukaan kamu apa?", "contoh : film kartun");
+
+    const form = document.getElementById("formkala");
+    const hasil = document.getElementById("mancing");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const namaDipilih = document.getElementById("kalasukagosrek").value;
+
+      hasil.style.display = "block";
+      hasil.innerHTML = `
+        <h1>🌻 Satu Hari yang Menyenangkan  🌻</h1>
+        <p>
+          Hai <b>${namaDipilih}</b>!<br><br>
+          Pada ${weekend} pagi yang cerah ini, aku berusaha menjalani hari dengan kegiatan yang positif dan produktif. 
+          Aku memulai pagi dengan bangun lebih awal, lalu merapikan tempat tidur agar suasana kamar menjadi nyaman. 
+          Setelah itu, aku melakukan olahraga ringan selama beberapa menit untuk menyegarkan tubuh.<br><br>
+          
+          Setelah mandi dan sarapan, aku mengisi waktu dengan ${kegiatanOne} karena aku sangat suka dengan kegiatan tersebut. 
+          Siang harinya, aku membantu orang tua di rumah, seperti membersihkan ${ruangan} dan membereskan barang-barang yang berserakan.<br><br>
+          
+          Sore hari aku menggunakan waktuku untuk bermain sepeda mengelilingi komplek dan memberi makan ${anabul} di jalan. 
+          Aku juga sempat mendengarkan musik dan beristirahat sejenak untuk mengembalikan semangat.<br><br>
+          
+          Malam harinya, aku menutup hari dengan belajar sebentar, lalu menonton film ${movie} sebagai hiburan. 
+          Sebelum tidur, aku tidak lupa berdoa dan bersyukur atas hari yang menyenangkan dan bermanfaat.<br><br>
+          
+          🦢🐡🪸🐚⛅️🦢🐡🪸🐚⛅️🦢🐡🪸🐚⛅️🦢🐡🪸🐚⛅️🦢
+        </p>
+      `;
+    });
+  </script>
+</body>
+</html>
